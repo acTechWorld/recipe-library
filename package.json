@@ -1,0 +1,29 @@
+{
+  "name": "recipe-library",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "serve:tailscale": "npm run build && tailscale serve --bg --set-path=/recipes http://127.0.0.1:5175 && npm run preview -- --host 127.0.0.1 --port 5175 --strictPort",
+    "test:e2e": "npm run build && tsc --noEmit -p tsconfig.tests.json && playwright test",
+    "android:debug": "cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../public/sunday-recipe-library.apk && cd .. && npm run build",
+    "android:install": "cd android && ./gradlew installDebug"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.2",
+    "vite": "^6.4.0"
+  }
+}
